@@ -353,16 +353,33 @@ footer .brand span{color:var(--steel)}
   <style>
   /* Sesli Oda bölümü */
   .nav-sesli{color:var(--ember)!important}
-  #sesli{border-top:1px solid var(--line)}
+  #sesli{border-top:1px solid var(--line);--accent:var(--ember)}
   #sesli .so{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
   #sesli .so-media{display:flex;flex-direction:column;gap:18px}
   #sesli .so-media img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
   #sesli .so-media img:nth-child(2){width:88%;margin-left:auto;margin-top:-56px;position:relative;z-index:2}
   #sesli .so-info .chips{margin-bottom:18px}
   #sesli .so-lead{font-size:1.12rem;line-height:1.6;color:var(--steel);margin:0 0 18px}
-  #sesli .so-info .feat{margin:0 0 26px}
+  #sesli .so-hl{margin:0 0 26px}
+  #sesli .so-hl li{color:var(--steel-dim)}
+  #sesli .so-hl b{color:var(--steel);font-weight:600}
   #sesli .so-note{font-size:.92rem;color:var(--steel-dim);margin:14px 0 0;line-height:1.5}
-  @media(max-width:860px){#sesli .so{grid-template-columns:1fr;gap:30px}#sesli .so-media img:nth-child(2){width:100%;margin:0}}
+  #sesli .so-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:56px}
+  #sesli .so-card{background:var(--iron);border:1px solid var(--line);border-radius:12px;padding:22px 22px 24px}
+  #sesli .so-card h3{font-family:var(--f-display);font-weight:800;font-size:1.45rem;line-height:1.05;text-transform:uppercase;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+  #sesli .so-card h3 svg{width:22px;height:22px;flex:none;color:var(--ember)}
+  #sesli .so-card .feat li{font-size:.97rem;line-height:1.5;color:var(--steel-dim)}
+  #sesli .so-card .feat b{color:var(--steel);font-weight:600}
+  #sesli .so-new{margin-top:18px;border:1px solid color-mix(in srgb,var(--ember) 55%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--ember) 10%,var(--iron)),var(--iron) 60%);border-radius:12px;padding:24px}
+  #sesli .so-new-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:16px}
+  #sesli .so-new-head h3{font-family:var(--f-display);font-weight:800;font-size:1.6rem;line-height:1.05;text-transform:uppercase;margin:0}
+  #sesli .so-new-head h3 em{font-style:normal;color:var(--ember)}
+  #sesli .so-new-head small{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--steel-dim)}
+  #sesli .so-new .feat{grid-template-columns:1fr 1fr;gap:10px 26px}
+  #sesli .so-new .feat li{font-size:.97rem;line-height:1.5;color:var(--steel-dim)}
+  #sesli .so-new .feat b{color:var(--steel);font-weight:600}
+  #sesli .so-new p{margin:16px 0 0;font-size:.92rem;color:var(--steel-dim)}
+  @media(max-width:860px){#sesli .so{grid-template-columns:1fr;gap:30px}#sesli .so-media img:nth-child(2){width:100%;margin:0}#sesli .so-cards{grid-template-columns:1fr;margin-top:40px}#sesli .so-new .feat{grid-template-columns:1fr}}
   </style>
 
   <section id="sesli">
@@ -377,19 +394,76 @@ footer .brand span{color:var(--steel)}
           <img src="sesli-oda.png" loading="lazy" alt="Sesli Oda - oda içi sohbet ve ekran paylaşımı">
         </div>
         <div class="so-info">
-          <div class="chips"><span class="chip status"><span data-l="en">Free</span><span data-l="tr">Ücretsiz</span></span><span class="chip">Windows</span><span class="chip"><span data-l="en">Serverless</span><span data-l="tr">Sunucusuz</span></span></div>
+          <div class="chips"><span class="chip status"><span data-l="en">Free</span><span data-l="tr">Ücretsiz</span></span><span class="chip">Windows</span><span class="chip"><span data-l="en">Serverless</span><span data-l="tr">Sunucusuz</span></span><span class="chip">v1.7</span></div>
           <p class="so-lead"><span data-l="en">Our free voice chat app for playing with friends. No server, no accounts — your voice goes straight from your PC to theirs, so it stays fast and private. A simple answer for when Discord isn't an option.</span><span data-l="tr">Arkadaşlarınla oyun oynarken kullanman için ücretsiz sesli sohbet uygulamamız. Sunucu yok, hesap yok — sesin doğrudan senin bilgisayarından arkadaşınınkine gider, bu yüzden hızlı ve özeldir. Discord'a erişemediğinde basit bir çözüm.</span></p>
-          <ul class="feat">
-            <li><span data-l="en"><b>Direct, low-latency voice.</b> Peer-to-peer connection, often faster than Discord for a small group.</span><span data-l="tr"><b>Doğrudan, düşük gecikmeli ses.</b> Eşten eşe bağlantı; küçük bir grup için çoğu zaman Discord'dan hızlı.</span></li>
-            <li><span data-l="en"><b>Per-person volume & mute.</b> Set everyone's level yourself; settings are remembered.</span><span data-l="tr"><b>Kişi başı ses ve susturma.</b> Herkesin sesini kendin ayarla; ayarlar hatırlanır.</span></li>
-            <li><span data-l="en"><b>Text chat & file sharing.</b> Send messages and files right inside the room.</span><span data-l="tr"><b>Yazılı sohbet ve dosya gönderimi.</b> Odanın içinde mesaj ve dosya gönder.</span></li>
-            <li><span data-l="en"><b>Screen sharing up to 2K.</b> Show your game or screen with a quality of your choice.</span><span data-l="tr"><b>2K'ya kadar ekran paylaşımı.</b> Oyununu ya da ekranını seçtiğin kalitede göster.</span></li>
-            <li><span data-l="en"><b>Open-room list.</b> See which rooms your friends have open and jump in.</span><span data-l="tr"><b>Açık oda listesi.</b> Arkadaşlarının hangi odaları açtığını gör, hemen katıl.</span></li>
-            <li><span data-l="en"><b>In-game mute hotkey.</b> Toggle your mic without leaving the game.</span><span data-l="tr"><b>Oyun içi kısayol.</b> Oyundan çıkmadan mikrofonunu aç/kapat.</span></li>
+          <ul class="feat so-hl">
+            <li><span data-l="en"><b>Install and talk.</b> No sign-up, no server setup, no port forwarding.</span><span data-l="tr"><b>Kur ve konuş.</b> Üyelik yok, sunucu kurulumu yok, port açma yok.</span></li>
+            <li><span data-l="en"><b>Built for small groups.</b> Made for a squad of friends playing together.</span><span data-l="tr"><b>Küçük gruplar için.</b> Birlikte oynayan arkadaş ekipleri için tasarlandı.</span></li>
+            <li><span data-l="en"><b>Always up to date.</b> The app checks for new versions on launch and updates itself.</span><span data-l="tr"><b>Hep güncel.</b> Uygulama açılışta yeni sürümü kontrol eder ve kendini günceller.</span></li>
           </ul>
           <a class="btn solid" href="https://github.com/asozturk22/sesli-oda/releases/latest/download/SesliOda-Setup.exe"><span data-l="en">Download for Windows</span><span data-l="tr">Windows için indir</span></a>
           <p class="so-note"><span data-l="en">Free · Windows 10 / 11. The app isn't signed yet, so Windows may show a "Windows protected your PC" notice on first run — click <b>More info → Run anyway</b>.</span><span data-l="tr">Ücretsiz · Windows 10 / 11. Uygulama henüz imzalı olmadığı için Windows ilk açılışta "Bilgisayarınız korundu" uyarısı verebilir — <b>Ek bilgi → Yine de çalıştır</b> deyin.</span></p>
         </div>
+      </div>
+
+      <div class="so-cards">
+        <div class="so-card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span data-l="en">Voice</span><span data-l="tr">Ses</span></h3>
+          <ul class="feat">
+            <li><span data-l="en"><b>Direct, low-latency voice.</b> Peer-to-peer connection, often faster than Discord for a small group.</span><span data-l="tr"><b>Doğrudan, düşük gecikmeli ses.</b> Eşten eşe bağlantı; küçük bir grup için çoğu zaman Discord'dan hızlı.</span></li>
+            <li><span data-l="en"><b>Per-person volume & mute.</b> Set everyone's level yourself; settings are remembered.</span><span data-l="tr"><b>Kişi başı ses ve susturma.</b> Herkesin sesini kendin ayarla; ayarlar hatırlanır.</span></li>
+            <li><span data-l="en"><b>Deafen.</b> Mute everyone in one click when you need quiet.</span><span data-l="tr"><b>Sağırlaştır.</b> Sessizliğe ihtiyacın olduğunda herkesi tek tıkla kapat.</span></li>
+            <li><span data-l="en"><b>Listen-only mode.</b> No mic? Join anyway and just listen.</span><span data-l="tr"><b>Sadece dinleme modu.</b> Mikrofonun yok mu? Yine de katıl, sadece dinle.</span></li>
+            <li><span data-l="en"><b>In-game mute hotkey.</b> Toggle your mic without leaving the game.</span><span data-l="tr"><b>Oyun içi kısayol.</b> Oyundan çıkmadan mikrofonunu aç/kapat.</span></li>
+          </ul>
+        </div>
+        <div class="so-card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-l="en">Rooms &amp; chat</span><span data-l="tr">Odalar ve sohbet</span></h3>
+          <ul class="feat">
+            <li><span data-l="en"><b>Open-room list.</b> See which rooms your friends have open and jump in.</span><span data-l="tr"><b>Açık oda listesi.</b> Arkadaşlarının hangi odaları açtığını gör, hemen katıl.</span></li>
+            <li><span data-l="en"><b>Password-protected rooms.</b> Keep your room private to your group.</span><span data-l="tr"><b>Şifreli odalar.</b> Odanı sadece kendi ekibine açık tut.</span></li>
+            <li><span data-l="en"><b>Invite links.</b> Send a link; one click opens the room in the app.</span><span data-l="tr"><b>Davet linki.</b> Bir link gönder; tek tıkla oda uygulamada açılır.</span></li>
+            <li><span data-l="en"><b>Text chat & file sharing.</b> Send messages and files right inside the room; paste screenshots with Ctrl + V.</span><span data-l="tr"><b>Yazılı sohbet ve dosya gönderimi.</b> Odanın içinde mesaj ve dosya gönder; ekran görüntüsünü Ctrl + V ile yapıştır.</span></li>
+            <li><span data-l="en"><b>Replies, @mentions & reactions.</b> Reply to a message, react with emoji, and @mention a friend to ping them — even with a Windows notification.</span><span data-l="tr"><b>Yanıt, @anma ve tepkiler.</b> Mesaja yanıt ver, emojiyle tepki ver, @ ile arkadaşını an — Windows bildirimiyle bile haberi olur.</span></li>
+            <li><span data-l="en"><b>Screen sharing up to 2K, with sound.</b> Show your game or screen in the quality you choose — game audio included.</span><span data-l="tr"><b>2K'ya kadar sesli ekran paylaşımı.</b> Oyununu ya da ekranını seçtiğin kalitede, oyun sesiyle birlikte göster.</span></li>
+          </ul>
+        </div>
+        <div class="so-card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18" cy="13.5" r=".6" fill="currentColor"/></svg><span data-l="en">Made for gaming</span><span data-l="tr">Oyun için</span></h3>
+          <ul class="feat">
+            <li><span data-l="en"><b>Now playing.</b> Detects games from Steam and Epic libraries and shows who's playing what — even in the lobby's room list.</span><span data-l="tr"><b>Şu an oynuyor.</b> Steam ve Epic kütüphanelerindeki oyunları tanır, kimin ne oynadığını gösterir — lobideki oda listesinde bile.</span></li>
+            <li><span data-l="en"><b>Speaking ring.</b> A glowing ring shows who's talking at a glance.</span><span data-l="tr"><b>Konuşma halkası.</b> Parlayan halka kimin konuştuğunu bir bakışta gösterir.</span></li>
+            <li><span data-l="en"><b>Join & leave sounds.</b> Hear when someone enters or leaves the room.</span><span data-l="tr"><b>Giriş ve çıkış sesleri.</b> Biri odaya girip çıktığında duyarsın.</span></li>
+            <li><span data-l="en"><b>Tray & start with Windows.</b> Stay connected in the background; optionally launch quietly when your PC starts.</span><span data-l="tr"><b>Arka plan ve Windows ile başlat.</b> Arka planda bağlı kal; istersen bilgisayar açılınca sessizce başlasın.</span></li>
+          </ul>
+        </div>
+        <div class="so-card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6c0-4.4-4.5-8.4-10-8.4z"/></svg><span data-l="en">Make it yours</span><span data-l="tr">Sana göre</span></h3>
+          <ul class="feat">
+            <li><span data-l="en"><b>Avatars & frames.</b> Pick an avatar and one of 10 frames — steel, gold, flame, ice, neon and more. Everyone in the room sees it.</span><span data-l="tr"><b>Avatar ve çerçeveler.</b> Avatarını ve 10 çerçeveden birini seç — çelik, altın, alev, buz, neon ve dahası. Odadaki herkes görür.</span></li>
+            <li><span data-l="en"><b>Accent colors & chat backgrounds.</b> Theme the app your way and pick from 7 chat patterns.</span><span data-l="tr"><b>Vurgu renkleri ve sohbet arka planı.</b> Uygulamanın rengini seç, 7 sohbet deseninden birini kullan.</span></li>
+            <li><span data-l="en"><b>Interface size.</b> Scale the whole app up or down to fit your screen.</span><span data-l="tr"><b>Arayüz boyutu.</b> Tüm uygulamayı ekranına göre büyüt ya da küçült.</span></li>
+            <li><span data-l="en"><b>Multiple languages.</b> Switch the app language anytime.</span><span data-l="tr"><b>Çok dilli.</b> Uygulama dilini istediğin zaman değiştir.</span></li>
+            <li><span data-l="en"><b>Easy setup & auto-update.</b> A standard installer, and update notes shown in-app.</span><span data-l="tr"><b>Kolay kurulum ve otomatik güncelleme.</b> Standart kurulum; yenilikler uygulama içinde gösterilir.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="so-new">
+        <div class="so-new-head">
+          <h3><span data-l="en">What's new in <em>v1.7</em></span><span data-l="tr"><em>v1.7</em>'de yeni</span></h3>
+          <small><span data-l="en">Latest update · Nov 29, 2026</span><span data-l="tr">Son güncelleme · 29 Kasım 2026</span></small>
+        </div>
+        <ul class="feat">
+          <li><span data-l="en"><b>Game audio in screen share</b> — viewers hear your game, with their own volume control.</span><span data-l="tr"><b>Ekran paylaşımında oyun sesi</b> — izleyenler oyun sesini de duyar, sesini kendileri ayarlar.</span></li>
+          <li><span data-l="en"><b>Start with Windows</b> — optional; waits quietly in the tray.</span><span data-l="tr"><b>Windows ile başlat</b> — isteğe bağlı; saatin yanında sessizce bekler.</span></li>
+          <li><span data-l="en"><b>Who's playing what</b> — game names right in the lobby's room list.</span><span data-l="tr"><b>Kim ne oynuyor</b> — oyun adları lobideki oda listesinde.</span></li>
+          <li><span data-l="en"><b>Paste images</b> — Ctrl + V a screenshot straight into chat.</span><span data-l="tr"><b>Resim yapıştır</b> — ekran görüntüsünü Ctrl + V ile sohbete gönder.</span></li>
+          <li><span data-l="en"><b>Replies, @mentions & reactions</b> — with mention sounds and Windows notifications.</span><span data-l="tr"><b>Yanıt, @anma ve tepkiler</b> — anılınca özel ses ve Windows bildirimi.</span></li>
+          <li><span data-l="en"><b>Avatar frames</b> — 10 frames, visible to everyone in the room.</span><span data-l="tr"><b>Avatar çerçeveleri</b> — 10 çerçeve, odadaki herkes görür.</span></li>
+          <li><span data-l="en"><b>Chat backgrounds</b> — 7 patterns, just for your screen.</span><span data-l="tr"><b>Sohbet arka planı</b> — 7 desen, sadece senin ekranında.</span></li>
+        </ul>
+        <p><span data-l="en"><b>Also recent (v1.6):</b> deafen, invite links, now playing, speaking ring, accent colors, animations, join/leave sounds and interface size. Already installed? The app offers updates on launch.</span><span data-l="tr"><b>Bir önceki güncellemede (v1.6):</b> sağırlaştır, davet linki, şu an oynuyor, konuşma halkası, vurgu renkleri, animasyonlar, giriş/çıkış sesleri ve arayüz boyutu. Zaten kurulu mu? Uygulama açılışta güncellemeyi önerir.</span></p>
       </div>
     </div>
   </section>
