@@ -56,6 +56,15 @@ p{margin:0 0 6px;color:var(--steel-dim)}
     document.getElementById('dl').textContent = T.dl;
     document.getElementById('t-note').textContent = T.note;
   }
+  // Android telefonda indirme düğmesi APK'yı indirsin
+  if (/Android/i.test(navigator.userAgent)) {
+    var dl = document.getElementById('dl');
+    dl.href = 'https://github.com/asozturk22/sesli-oda/releases/latest/download/SesliOda.apk';
+    dl.textContent = tr ? 'Android için indir' : 'Download for Android';
+    document.getElementById('t-note').textContent = tr
+      ? 'Uygulama kurulu değilse önce indirip kur (sorulursa bu kaynaktan yüklemeye izin ver), sonra bu sayfaya geri dönüp "Sesli Oda\'da aç"a bas.'
+      : 'If the app is not installed, download and install it first (allow installing from this source if asked), then come back and press "Open in Sesli Oda".';
+  }
   var d = (location.hash || '').slice(1);
   var room = '';
   try {

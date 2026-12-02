@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.play-btn .gp-ic{width:30px;height:30px;border-radius:7px;background:#fff;display:grid;place-items:center;flex:none;margin-left:-8px}.play-btn .gp-ic svg{width:18px;height:18px}
 .game.g-cephe .btn.play-btn{background:var(--allied);border-color:var(--allied);color:#fff}
 .game.g-cephe .btn.play-btn:hover{background:#5a9dff;border-color:#5a9dff}
-.launch{display:grid;grid-template-columns:repeat(2,minmax(0,370px));gap:14px;justify-content:center;margin:6px 0 22px;animation:rise 1.1s .3s cubic-bezier(.2,.7,.2,1) both}
+.launch{display:grid;grid-template-columns:repeat(3,minmax(0,340px));gap:14px;justify-content:center;margin:6px 0 22px;animation:rise 1.1s .3s cubic-bezier(.2,.7,.2,1) both}
 .launch-card{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:14px;text-align:left;text-decoration:none;color:var(--steel);padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--iron) 88%,transparent);transition:transform .15s,border-color .2s,box-shadow .2s}
 .launch-card:hover{transform:translateY(-3px)}
 .lc-play{border-color:color-mix(in srgb,var(--allied) 60%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--allied) 25%,transparent),0 10px 30px -14px var(--allied)}
@@ -22,7 +22,21 @@
 .lc-go{font-family:var(--f-display);font-size:1.6rem;color:var(--steel-dim);transition:transform .15s,color .2s}
 .launch-card:hover .lc-go{color:var(--steel);transform:translateX(3px)}
 .lc-so:hover .lc-go{transform:translateY(3px)}
-@media (max-width:720px){.launch{grid-template-columns:minmax(0,1fr);width:100%;max-width:400px}}
+.lc-so{position:relative;overflow:hidden}
+.lc-so::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,180,120,.13) 48%,rgba(255,255,255,.08) 52%,transparent 70%);transform:translateX(-130%);transition:transform .8s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.lc-so:hover::after{transform:translateX(130%)}
+.lc-so .lc-ic{background:none;position:relative;border-radius:14px;isolation:isolate}
+.lc-so .lc-ic img{width:56px;height:56px;border-radius:14px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 8px 22px -8px var(--ember);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.lc-so:hover .lc-ic img{transform:scale(1.07) rotate(-4deg);box-shadow:0 0 0 1px color-mix(in srgb,var(--ember) 60%,transparent),0 10px 28px -6px var(--ember)}
+.lc-so .lc-ic::before{content:'';position:absolute;inset:-6px;border-radius:18px;background:radial-gradient(circle,color-mix(in srgb,var(--ember) 35%,transparent),transparent 70%);opacity:.55;z-index:-1;transition:opacity .3s}
+.lc-so:hover .lc-ic::before{opacity:1}
+.apk-badge{position:absolute;right:-6px;bottom:-6px;width:25px;height:25px;border-radius:50%;background:#3DDC84 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23073b1f' d='M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.87 3.23A11.4 11.4 0 0 0 12 8.1c-1.75 0-3.38.37-4.88 1.03L5.25 5.9a.4.4 0 0 0-.69.4L6.4 9.48C3.3 11.17 1.2 14.31 1 18h22c-.2-3.69-2.3-6.83-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z'/%3E%3C/svg%3E") center 55%/16px no-repeat;box-shadow:0 0 0 3px #141414,0 4px 10px rgba(0,0,0,.5)}
+.lc-apk .lc-k{color:#3DDC84}
+.lc-k i.apk-dot{width:7px;height:7px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:apkPing 2.4s infinite}
+@keyframes apkPing{0%{box-shadow:0 0 0 0 rgba(61,220,132,.55)}70%{box-shadow:0 0 0 7px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+@media (prefers-reduced-motion:reduce){.lc-so::after,.apk-dot{animation:none;transition:none}}
+@media (max-width:1100px){.launch{grid-template-columns:repeat(2,minmax(0,340px))}.launch .lc-apk{grid-column:1/-1;justify-self:center;width:min(100%,340px)}}
+@media (max-width:720px){.launch{grid-template-columns:minmax(0,1fr);width:100%;max-width:400px}.launch .lc-apk{width:100%}}
 </style></head><body>
 <!doctype html>
 <html lang="en">
@@ -279,8 +293,13 @@ footer .brand span{color:var(--steel)}
           <span class="lc-go" aria-hidden="true">→</span>
         </a>
         <a class="launch-card lc-so" href="https://github.com/asozturk22/sesli-oda/releases/latest/download/SesliOda-Setup.exe">
-          <span class="lc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M10.5 11.5v3M12 10v6M13.5 11.5v3"/></svg></span>
+          <span class="lc-ic"><img src="sesli-oda-icon.png" alt="" width="56" height="56"></span>
           <span class="lc-tx"><span class="lc-k"><span data-l="en">Free · Windows</span><span data-l="tr">Ücretsiz · Windows</span></span><b>Sesli Oda</b><span class="lc-s"><span data-l="en">Download voice chat app</span><span data-l="tr">Sesli sohbet uygulamasını indir</span></span></span>
+          <span class="lc-go" aria-hidden="true">↓</span>
+        </a>
+        <a class="launch-card lc-so lc-apk" href="https://github.com/asozturk22/sesli-oda/releases/latest/download/SesliOda.apk">
+          <span class="lc-ic"><img src="sesli-oda-icon.png" alt="" width="56" height="56"><i class="apk-badge" aria-hidden="true"></i></span>
+          <span class="lc-tx"><span class="lc-k"><i class="apk-dot" aria-hidden="true"></i><span data-l="en">Test · Android APK</span><span data-l="tr">Test · Android APK</span></span><b>Sesli Oda</b><span class="lc-s"><span data-l="en">Download for Android</span><span data-l="tr">Android için indir</span></span></span>
           <span class="lc-go" aria-hidden="true">↓</span>
         </a>
       </div>
@@ -364,6 +383,11 @@ footer .brand span{color:var(--steel)}
   #sesli .so-hl li{color:var(--steel-dim)}
   #sesli .so-hl b{color:var(--steel);font-weight:600}
   #sesli .so-note{font-size:.92rem;color:var(--steel-dim);margin:14px 0 0;line-height:1.5}
+  #sesli .so-dl{display:flex;flex-wrap:wrap;gap:12px}
+  #sesli .chip.c-win{border-color:#4aa3ff;color:#6cb6ff}
+  #sesli .chip.c-android{border-color:#3ddc84;color:#3ddc84}
+  #sesli .chip.c-p2p{border-color:#a78bfa;color:#b9a3ff}
+  #sesli .chip.c-ver{border-color:#f7c948;color:#f7c948}
   #sesli .so-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:56px}
   #sesli .so-card{background:var(--iron);border:1px solid var(--line);border-radius:12px;padding:22px 22px 24px}
   #sesli .so-card h3{font-family:var(--f-display);font-weight:800;font-size:1.45rem;line-height:1.05;text-transform:uppercase;margin:0 0 14px;display:flex;align-items:center;gap:10px}
@@ -394,15 +418,19 @@ footer .brand span{color:var(--steel)}
           <img src="sesli-oda.png" loading="lazy" alt="Sesli Oda - oda içi sohbet ve ekran paylaşımı">
         </div>
         <div class="so-info">
-          <div class="chips"><span class="chip status"><span data-l="en">Free</span><span data-l="tr">Ücretsiz</span></span><span class="chip">Windows</span><span class="chip"><span data-l="en">Serverless</span><span data-l="tr">Sunucusuz</span></span><span class="chip">v1.7</span></div>
+          <div class="chips"><span class="chip status"><span data-l="en">Free</span><span data-l="tr">Ücretsiz</span></span><span class="chip c-win">Windows</span><span class="chip c-android">Android</span><span class="chip c-p2p"><span data-l="en">Serverless</span><span data-l="tr">Sunucusuz</span></span><span class="chip c-ver">v1.8</span></div>
           <p class="so-lead"><span data-l="en">Our free voice chat app for playing with friends. No server, no accounts — your voice goes straight from your PC to theirs, so it stays fast and private. A simple answer for when Discord isn't an option.</span><span data-l="tr">Arkadaşlarınla oyun oynarken kullanman için ücretsiz sesli sohbet uygulamamız. Sunucu yok, hesap yok — sesin doğrudan senin bilgisayarından arkadaşınınkine gider, bu yüzden hızlı ve özeldir. Discord'a erişemediğinde basit bir çözüm.</span></p>
           <ul class="feat so-hl">
             <li><span data-l="en"><b>Install and talk.</b> No sign-up, no server setup, no port forwarding.</span><span data-l="tr"><b>Kur ve konuş.</b> Üyelik yok, sunucu kurulumu yok, port açma yok.</span></li>
             <li><span data-l="en"><b>Built for small groups.</b> Made for a squad of friends playing together.</span><span data-l="tr"><b>Küçük gruplar için.</b> Birlikte oynayan arkadaş ekipleri için tasarlandı.</span></li>
             <li><span data-l="en"><b>Always up to date.</b> The app checks for new versions on launch and updates itself.</span><span data-l="tr"><b>Hep güncel.</b> Uygulama açılışta yeni sürümü kontrol eder ve kendini günceller.</span></li>
           </ul>
-          <a class="btn solid" href="https://github.com/asozturk22/sesli-oda/releases/latest/download/SesliOda-Setup.exe"><span data-l="en">Download for Windows</span><span data-l="tr">Windows için indir</span></a>
+          <div class="so-dl">
+            <a class="btn solid" href="https://github.com/asozturk22/sesli-oda/releases/latest/download/SesliOda-Setup.exe"><span data-l="en">Download for Windows</span><span data-l="tr">Windows için indir</span></a>
+            <a class="btn ghost" href="https://github.com/asozturk22/sesli-oda/releases/latest/download/SesliOda.apk"><span data-l="en">Download for Android</span><span data-l="tr">Android için indir</span></a>
+          </div>
           <p class="so-note"><span data-l="en">Free · Windows 10 / 11. The app isn't signed yet, so Windows may show a "Windows protected your PC" notice on first run — click <b>More info → Run anyway</b>.</span><span data-l="tr">Ücretsiz · Windows 10 / 11. Uygulama henüz imzalı olmadığı için Windows ilk açılışta "Bilgisayarınız korundu" uyarısı verebilir — <b>Ek bilgi → Yine de çalıştır</b> deyin.</span></p>
+          <p class="so-note"><span data-l="en">Android 7+ · The app is installed as an APK file, not from Google Play. Open the downloaded file and allow installing from this source when asked; if Chrome or Play Protect warns you, choose <b>Download anyway / Install anyway</b>.</span><span data-l="tr">Android 7 ve üstü · Uygulama Google Play'den değil, APK dosyası olarak kurulur. İnen dosyayı aç ve sorulursa bu kaynaktan yüklemeye izin ver; Chrome ya da Play Protect uyarı verirse <b>Yine de indir / Yine de yükle</b> de.</span></p>
         </div>
       </div>
 
@@ -451,19 +479,19 @@ footer .brand span{color:var(--steel)}
 
       <div class="so-new">
         <div class="so-new-head">
-          <h3><span data-l="en">What's new in <em>v1.7</em></span><span data-l="tr"><em>v1.7</em>'de yeni</span></h3>
-          <small><span data-l="en">Latest update · Nov 29, 2026</span><span data-l="tr">Son güncelleme · 29 Kasım 2026</span></small>
+          <h3><span data-l="en">What's new in <em>v1.8</em></span><span data-l="tr"><em>v1.8</em>'de yeni</span></h3>
+          <small><span data-l="en">Latest update · Dec 2, 2026</span><span data-l="tr">Son güncelleme · 2 Aralık 2026</span></small>
         </div>
         <ul class="feat">
-          <li><span data-l="en"><b>Game audio in screen share</b> — viewers hear your game, with their own volume control.</span><span data-l="tr"><b>Ekran paylaşımında oyun sesi</b> — izleyenler oyun sesini de duyar, sesini kendileri ayarlar.</span></li>
-          <li><span data-l="en"><b>Start with Windows</b> — optional; waits quietly in the tray.</span><span data-l="tr"><b>Windows ile başlat</b> — isteğe bağlı; saatin yanında sessizce bekler.</span></li>
-          <li><span data-l="en"><b>Who's playing what</b> — game names right in the lobby's room list.</span><span data-l="tr"><b>Kim ne oynuyor</b> — oyun adları lobideki oda listesinde.</span></li>
-          <li><span data-l="en"><b>Paste images</b> — Ctrl + V a screenshot straight into chat.</span><span data-l="tr"><b>Resim yapıştır</b> — ekran görüntüsünü Ctrl + V ile sohbete gönder.</span></li>
-          <li><span data-l="en"><b>Replies, @mentions & reactions</b> — with mention sounds and Windows notifications.</span><span data-l="tr"><b>Yanıt, @anma ve tepkiler</b> — anılınca özel ses ve Windows bildirimi.</span></li>
-          <li><span data-l="en"><b>Avatar frames</b> — 10 frames, visible to everyone in the room.</span><span data-l="tr"><b>Avatar çerçeveleri</b> — 10 çerçeve, odadaki herkes görür.</span></li>
-          <li><span data-l="en"><b>Chat backgrounds</b> — 7 patterns, just for your screen.</span><span data-l="tr"><b>Sohbet arka planı</b> — 7 desen, sadece senin ekranında.</span></li>
+          <li><span data-l="en"><b>Android version (test)</b> — join the same rooms as PC users from your phone.</span><span data-l="tr"><b>Android sürümü (test)</b> — bilgisayardakilerle aynı odaya telefondan gir.</span></li>
+          <li><span data-l="en"><b>Keeps talking with the screen off</b> — mute or leave right from the notification.</span><span data-l="tr"><b>Ekran kapalıyken de konuşma sürer</b> — bildirimden sustur ya da ayrıl.</span></li>
+          <li><span data-l="en"><b>Push-to-talk button & headset switch</b> — audio moves to your headset automatically.</span><span data-l="tr"><b>Bas-konuş düğmesi ve kulaklık geçişi</b> — kulaklık takınca ses ona geçer.</span></li>
+          <li><span data-l="en"><b>Supporter badges</b> — Bronze, Silver and animated Gold, via Patreon.</span><span data-l="tr"><b>Destekçi rozetleri</b> — Patreon üzerinden Bronz, Gümüş ve hareketli Altın.</span></li>
+          <li><span data-l="en"><b>Glowing names & Thanks list</b> — supporters stand out in every room.</span><span data-l="tr"><b>Parlayan isim ve Teşekkürler listesi</b> — destekçiler her odada öne çıkar.</span></li>
+          <li><span data-l="en"><b>19 avatar frames</b> — including animated Phoenix, Galaxy and Aurora.</span><span data-l="tr"><b>19 avatar çerçevesi</b> — hareketli Anka, Galaksi ve Kutup Işığı dahil.</span></li>
+          <li><span data-l="en"><b>📱 phone mark</b> — see who joined from a phone.</span><span data-l="tr"><b>📱 telefon işareti</b> — kimin telefondan bağlandığını gör.</span></li>
         </ul>
-        <p><span data-l="en"><b>Also recent (v1.6):</b> deafen, invite links, now playing, speaking ring, accent colors, animations, join/leave sounds and interface size. Already installed? The app offers updates on launch.</span><span data-l="tr"><b>Bir önceki güncellemede (v1.6):</b> sağırlaştır, davet linki, şu an oynuyor, konuşma halkası, vurgu renkleri, animasyonlar, giriş/çıkış sesleri ve arayüz boyutu. Zaten kurulu mu? Uygulama açılışta güncellemeyi önerir.</span></p>
+        <p><span data-l="en"><b>Also recent (v1.7):</b> game audio in screen share, start with Windows, who's playing what, image paste, replies, @mentions & reactions and chat backgrounds. Already installed? The app offers updates on launch.</span><span data-l="tr"><b>Bir önceki güncellemede (v1.7):</b> ekran paylaşımında oyun sesi, Windows ile başlat, kim ne oynuyor, resim yapıştırma, yanıt, @anma ve tepkiler ile sohbet arka planları. Zaten kurulu mu? Uygulama açılışta güncellemeyi önerir.</span></p>
       </div>
     </div>
   </section>
